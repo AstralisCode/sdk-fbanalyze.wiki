@@ -28,6 +28,25 @@ git switch -c feat/1/featname
 ```
 git branch -D feat/1/featname
 ```
+### Rebase from main branch
+
+When remote main branch got new commits, you need to merge remote main branch into your local branch:
+
+Assume you current in feat/1/myfeature branch
+```
+git checkout main
+git pull origin main
+git checkout feat/1/myfeature
+git rebase main
+```
+or
+
+```
+git fetch origin main
+git rebase main
+```
+
+But the downside of this method, that local main branch didn't get changes.
 
 ### Pushing branch to remote
 ```
